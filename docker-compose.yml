@@ -1,0 +1,13 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "8765:8765"
+    environment:
+      DOCUFORGE_HOST: 0.0.0.0
+      DOCUFORGE_DATABASE_PATH: /data/docuforge.sqlite3
+      DOCUFORGE_MEDIA_ROOT: /data/media
+    volumes:
+      - docuforge-data:/data
+volumes:
+  docuforge-data:

@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+npm run lint:frontend
+python -m ruff check apps tests

@@ -1,0 +1,52 @@
+{
+  "name": "docuforge-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Production-grade desktop foundation for documentary video generation.",
+  "main": "apps/desktop/dist/main/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n backend,desktop -c blue,green \"npm:dev:backend\" \"npm:dev:desktop\"",
+    "dev:backend": "python -m uvicorn apps.backend.app.main:app --reload --host 127.0.0.1 --port 8765",
+    "dev:desktop": "vite --config apps/desktop/vite.config.ts",
+    "build": "npm run build:desktop",
+    "build:desktop": "tsc -p apps/desktop/tsconfig.json && vite build --config apps/desktop/vite.config.ts",
+    "preview": "vite preview --config apps/desktop/vite.config.ts",
+    "test": "npm run test:frontend && npm run test:backend",
+    "test:frontend": "vitest run --config apps/desktop/vitest.config.ts",
+    "test:backend": "pytest",
+    "lint": "npm run lint:frontend && npm run lint:backend",
+    "lint:frontend": "eslint . --ext .ts,.tsx",
+    "lint:backend": "ruff check apps tests",
+    "format": "prettier --write . && black apps tests",
+    "prepare": "husky install"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "typescript": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "electron": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@typescript-eslint/eslint-plugin": "latest",
+    "@typescript-eslint/parser": "latest",
+    "concurrently": "latest",
+    "eslint": "latest",
+    "eslint-config-prettier": "latest",
+    "eslint-plugin-react-hooks": "latest",
+    "husky": "latest",
+    "jsdom": "latest",
+    "prettier": "latest",
+    "vitest": "latest"
+  },
+  "engines": {
+    "node": ">=20",
+    "npm": ">=10",
+    "python": ">=3.11"
+  }
+}
